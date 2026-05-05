@@ -1,0 +1,135 @@
+/* --------------------------------------------------
+   Task Card Container
+   -------------------------------------------------- */
+/* Wrapper for each task inside a column */
+.task {
+    background-color: #2c2c38;
+    border-radius: 10px;
+    padding: 10px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: 3px 3px 6px -3px rgba(0, 0, 0, 0.2);
+}
+
+/* Category list inside the task */
+.task ul {
+    display: inline-block;
+    z-index: 10;
+    position: relative;
+}
+
+/* --------------------------------------------------
+   Task Title (h3)
+   -------------------------------------------------- */
+h3 {
+    color: #c8c9cf;
+    font-size: 22px;
+    padding: 5px 40px 5px 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    position: relative;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s;
+}
+
+/* Edit icon inside task title */
+h3 i {
+    position: absolute;
+    font-size: 18px;
+    bottom: 12px;
+    right: 10px;
+    color: #645fc5;
+    opacity: 0;
+    transition: all 0.2s;
+}
+
+/* Show edit icon on hover */
+h3:hover i {
+    opacity: 1;
+}
+
+/* --------------------------------------------------
+   Category Tags
+   -------------------------------------------------- */
+.category {
+    color: #7a7f8b;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* Show delete icon on hover */
+.category:hover i {
+    opacity: 1;
+}
+
+/* Delete icon inside category */
+.category i {
+    font-size: 12px;
+    margin-left: 20px;
+    opacity: 0;
+    transition: all 0.2s;
+}
+
+/* --------------------------------------------------
+   Delete Task Button
+   -------------------------------------------------- */
+.delete {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: #645fc5;
+    font-size: 18px;
+    cursor: pointer;
+    bottom: 10px;
+    right: 10px;
+    padding: 5px;
+    border-radius: 5px;
+    position: absolute;
+    transition: all 0.2s;
+}
+
+/* Shared hover background for task title, category, and delete button */
+.delete:hover,
+h3:hover,
+.category:hover {
+    background-color: #21212d;
+}
+
+/* --------------------------------------------------
+   Editable Task Name (textarea overlay)
+   -------------------------------------------------- */
+/* Hidden textarea used for inline editing */
+.task-name {
+    background-color: #21212d;
+    color: #c8c9cf;
+    font-size: 22px;
+    resize: none;
+    z-index: 0;
+    opacity: 0;
+    border: 0;
+    outline: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    position: absolute;
+    padding: 5px 10px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+/* When editing: bring textarea to front and show it */
+.task-name:focus {
+    opacity: 1;
+    z-index: 20;
+}

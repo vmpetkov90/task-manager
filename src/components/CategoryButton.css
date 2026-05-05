@@ -1,0 +1,91 @@
+/* --------------------------------------------------
+   Category Button — Base Styles
+   -------------------------------------------------- */
+/* Each category option in the task form */
+.category-button {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: #7a7f8b;
+    font-size: 16px;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 5px 10px;
+    margin-bottom: 5px;
+    width: 50%; /* Default width on small screens */
+    transition: all 0.2s;
+}
+
+/* Hover effect for better UX feedback */
+.category-button:hover {
+    background-color: #21212d;
+    color: #acb0bb;
+}
+
+/* --------------------------------------------------
+   Checkbox Indicator
+   -------------------------------------------------- */
+/* Custom checkbox displayed inside each category button */
+.checkbox {
+    display: flex;
+    height: 16px;
+    width: 16px;
+    background-color: #363642;
+    border: 1px solid #50535a;
+    border-radius: 3px;
+    justify-content: center;
+    align-items: center;
+    float: left;
+    margin-right: 10px;
+    transition: all 0.2s;
+}
+
+/* Checkmark icon inside the checkbox */
+.checkbox i {
+    font-size: 8px;
+}
+
+/* --------------------------------------------------
+   Selected State
+   -------------------------------------------------- */
+/* When a category is selected */
+.selected {
+    color: #acb0bb;
+}
+
+/* Checkbox appearance when selected */
+.selected .checkbox {
+    background-color: #645fc5;
+    border-color: #645fc5;
+}
+
+/* --------------------------------------------------
+   Responsive Layout
+   -------------------------------------------------- */
+/* Adjust button width based on screen size */
+
+@media only screen and (min-width: 600px) {
+    .category-button {
+        width: 33.33%; /* 3 per row */
+    }
+}
+
+@media only screen and (min-width: 768px) {
+    .category-button {
+        width: 25%; /* 4 per row */
+    }
+}
+
+@media only screen and (min-width: 992px) {
+    .category-button {
+        width: 20%; /* 5 per row */
+    }
+}
+
+@media only screen and (min-width: 1300px) {
+    .category-button {
+        width: 50%; /* Sidebar layout changes at this breakpoint */
+    }
+}

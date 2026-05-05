@@ -1,0 +1,26 @@
+/* --------------------------------------------------
+   Main Layout Wrapper
+   -------------------------------------------------- */
+/* Holds the sidebar + main board side by side */
+.main-content {
+    display: flex;
+}
+
+/* --------------------------------------------------
+   Sidebar (Task Creation Panel)
+   -------------------------------------------------- */
+aside {
+    width: 400px;
+    padding: 30px;
+    background-color: #2c2c38;
+    border-right: 1px solid #363642;
+}
+
+/* --------------------------------------------------
+   Main Board (Task Columns)
+   -------------------------------------------------- */
+main {
+    background-color: #21212d;
+    display: flex;
+    flex-grow: 1; /* Fill remaining space next to sidebar */
+}

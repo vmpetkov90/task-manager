@@ -1,0 +1,62 @@
+/* --------------------------------------------------
+   Status Column Layout
+   -------------------------------------------------- */
+/* Each column (Todo / Doing / Done) */
+section {
+    width: 33.33%;
+    padding: 15px;
+}
+
+/* --------------------------------------------------
+   Status Bullet Indicators
+   -------------------------------------------------- */
+/* Base bullet style */
+.bullet {
+    height: 15px;
+    width: 15px;
+    display: inline-block;
+    border-radius: 100%;
+    margin-right: 10px;
+    vertical-align: top;
+}
+
+/* Color-coded bullets for each status */
+#bullet-todo {
+    background-color: #44c3e7;
+}
+
+#bullet-doing {
+    background-color: #826df9;
+}
+
+#bullet-done {
+    background-color: #62e5af;
+}
+
+/* --------------------------------------------------
+   Column Title
+   -------------------------------------------------- */
+h2 {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #7a7f8b;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* --------------------------------------------------
+   Responsive Layout
+   -------------------------------------------------- */
+/* Medium screens: 2 columns per row */
+@media only screen and (max-width: 992px) {
+    section {
+        width: 50%;
+    }
+}
+
+/* Small screens: 1 column per row */
+@media only screen and (max-width: 700px) {
+    section {
+        width: 100%;
+    }
+}

@@ -1,38 +1,95 @@
-.App {
-  text-align: center;
+/* --------------------------------------------------
+   Global Reset & Base Styles
+   -------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Nunito", sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Ensure full-height layout for the entire app */
+html,
+body,
+#root,
+#wrapper {
+    height: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Remove default list styling */
+ul {
+    list-style: none;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Prevent accidental text selection cursor on headings */
+p,
+li,
+h2,
+h1 {
+    cursor: default;
 }
 
-.App-link {
-  color: #61dafb;
+/* --------------------------------------------------
+   Layout Structure
+   -------------------------------------------------- */
+
+/* Wrapper holds the entire app layout */
+#wrapper {
+    display: flex;
+    flex-direction: column;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Main content area: sidebar + board */
+.main-content {
+    display: flex;
+    flex-grow: 1;
+}
+
+/* --------------------------------------------------
+   Sidebar (Task Form)
+   -------------------------------------------------- */
+aside {
+    width: 400px;
+    padding: 30px;
+    background-color: #2c2c38;
+    border-right: 1px solid #363642;
+}
+
+/* --------------------------------------------------
+   Main Board (Task Columns)
+   -------------------------------------------------- */
+main {
+    flex-grow: 1;
+    display: flex;
+    padding: 15px;
+    background-color: #21212d;
+    border-top: 1px solid #363642;
+}
+
+/* --------------------------------------------------
+   Responsive Layout
+   -------------------------------------------------- */
+
+/* When screen is smaller than 1300px:
+   - Sidebar becomes full width
+   - Columns stack below it
+*/
+@media only screen and (max-width: 1300px) {
+    .main-content {
+        flex-direction: column;
+        border-top: 1px solid #363642;
+    }
+
+    aside {
+        width: 100%;
+    }
+}
+
+/* When screen is smaller than 992px:
+   - Columns wrap to fit smaller screens
+*/
+@media only screen and (max-width: 992px) {
+    main {
+        flex-wrap: wrap;
+    }
 }

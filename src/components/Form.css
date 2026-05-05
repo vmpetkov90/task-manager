@@ -1,0 +1,115 @@
+/* --------------------------------------------------
+   Form Input Fields
+   -------------------------------------------------- */
+/* Base styling for all inputs inside the form */
+form input {
+    border: 1px solid #50535a;
+    outline: 0;
+    background-color: transparent;
+    border-radius: 20px;
+    padding: 10px 15px;
+    width: 100%;
+    font-size: 16px;
+    color: #acb0bb;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    transition: all 0.2s;
+}
+
+/* Highlight input when focused (task name field uses this class) */
+.taskName:focus {
+    background-color: #21212d;
+    border-color: #878b92;
+}
+
+/* Hover effect for all inputs */
+form input:hover {
+    border-color: #878b92;
+}
+
+/* --------------------------------------------------
+   Submit Button
+   -------------------------------------------------- */
+#submit-button {
+    border: 0;
+    outline: 0;
+    background-color: #645fc5;
+    justify-content: center;
+    border-radius: 20px;
+    padding: 10px;
+    width: 100%;
+    font-size: 16px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* Hover effect for submit button */
+#submit-button:hover {
+    background-color: #49458f;
+}
+
+/* --------------------------------------------------
+   Custom Select Dropdown (Status Selector)
+   -------------------------------------------------- */
+/* Wrapper for the custom dropdown */
+.select {
+    position: relative;
+}
+
+/* The visible input that triggers the dropdown */
+.select input {
+    cursor: pointer;
+    margin-top: 20px;
+    z-index: 1;
+    position: relative;
+}
+
+/* Prevent background highlight on focus */
+.select input:focus {
+    background-color: transparent;
+}
+
+/* Container for the input + arrow icon */
+.input-container {
+    position: relative;
+}
+
+/* Dropdown arrow icon */
+.input-container i {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-top: 34px;
+    margin-right: 15px;
+    color: #645fc5;
+    transition: all 0.2s;
+}
+
+/* Hidden dropdown menu */
+.dropdown {
+    border-radius: 20px;
+    overflow: hidden;
+    position: absolute;
+    width: 100%;
+    top: 70px;
+    display: none;
+}
+
+/* --------------------------------------------------
+   Open State (when dropdown is expanded)
+   -------------------------------------------------- */
+/* Show dropdown when parent has .open */
+.open .dropdown {
+    display: block;
+}
+
+/* Rotate arrow icon when open */
+.open .input-container i {
+    transform: rotate(180deg);
+}
+
+/* Highlight input border when dropdown is open */
+.open input {
+    border-color: #878b92;
+}

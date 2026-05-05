@@ -1,0 +1,139 @@
+/* --------------------------------------------------
+   Header Layout
+   -------------------------------------------------- */
+/* Main header container */
+header {
+    background-color: #2c2c38;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --------------------------------------------------
+   Logo Section
+   -------------------------------------------------- */
+.logo-container {
+    display: flex;
+    align-items: center;
+    border-right: 1px solid #363642;
+    width: 400px;
+    padding: 30px;
+}
+
+/* Logo icon */
+.logo-container i {
+    color: #615fcc;
+    font-size: 24px;
+    margin-right: 20px;
+}
+
+/* App title */
+h1 {
+    color: #feffff;
+    font-size: 24px;
+    font-weight: 900;
+}
+
+/* --------------------------------------------------
+   Search Bar
+   -------------------------------------------------- */
+.search-bar {
+    display: flex;
+    padding: 30px;
+    justify-content: space-between;
+    flex-grow: 1;
+    align-items: center;
+}
+
+/* Search input */
+.search {
+    border: 0;
+    outline: 0;
+    background-color: #645fc5;
+    border-radius: 20px;
+    padding: 10px 25px 10px 45px;
+    width: 100%;
+    font-size: 16px;
+    color: #fff;
+    transition: all 0.3s;
+}
+
+/* Placeholder color */
+.search::placeholder {
+    color: #fff;
+}
+
+/* Search input wrapper (controls expansion animation) */
+.search-container {
+    position: relative;
+    transition: all 0.3s;
+    width: 120px;
+    margin-right: 30px;
+}
+
+/* Expand on hover */
+.search-container:hover {
+    width: 160px;
+}
+
+/* Search icon inside input */
+.search-container i {
+    color: #fff;
+    position: absolute;
+    top: 14px;
+    left: 20px;
+    font-size: 14px;
+}
+
+/* Expanded state when input is focused */
+.search-container.focus {
+    width: 500px;
+}
+
+.search-container.focus .search {
+    background-color: #49458f;
+}
+
+/* --------------------------------------------------
+   Responsive Layout
+   -------------------------------------------------- */
+
+/* Medium screens: shrink logo container */
+@media only screen and (max-width: 1300px) {
+    .logo-container {
+        width: 300px;
+    }
+}
+
+/* Tablet screens: stack header vertically */
+@media only screen and (max-width: 992px) {
+    header {
+        flex-direction: column;
+        padding: 0 30px;
+    }
+
+    .logo-container {
+        border: 0;
+    }
+
+    .search-container {
+        margin-bottom: 30px;
+        margin-right: 0;
+        width: 500px;
+    }
+
+    .search-container:hover {
+        width: 500px;
+    }
+}
+
+/* Mobile screens: full-width search bar */
+@media only screen and (max-width: 600px) {
+    .search-container {
+        width: 100%;
+    }
+
+    .search-container:hover {
+        width: 100%;
+    }
+}
