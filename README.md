@@ -1,70 +1,165 @@
-# Getting Started with Create React App
+# 🗂️ Task Manager — React + Vite + Custom CSS
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-563D7C?style=for-the-badge&logo=vite&logoColor=yellow)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)
 
-## Available Scripts
+A clean and intuitive **Task Manager / Kanban Board** built with **React**, **Vite**, and **custom CSS**.  
+Create tasks, assign categories, choose a status, edit inline, remove categories, delete tasks, and organize your workflow visually.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🌐 Live Demo
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+🔗 **https://task-manager-zeta-one-44.vercel.app/**
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🚀 Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Three‑Column Kanban Board**  
+  Organizes tasks into:
+  - Todo  
+  - Doing  
+  - Done  
 
-### `npm run build`
+- **Task Creation Panel**  
+  Add tasks with:
+  - Name  
+  - Multiple categories  
+  - Status selection (custom dropdown)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- **Inline Editing**  
+  Click a task name to edit it directly using a hidden textarea overlay.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **Category Management**  
+  - Add/remove categories when creating a task  
+  - Remove categories from existing tasks with one click
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **Task Deletion**  
+  Remove tasks instantly from any column.
 
-### `npm run eject`
+- **Search Functionality**
+  Filter tasks by name in real time.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- **LocalStorage Persistence**
+  Automatically saves and restores tasks.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **Reusable Components**  
+  Clean architecture using:
+  - `<Header />`
+  - `<Form />`
+  - `<CategoryButton />`
+  - `<StatusButton />`
+  - `<StatusColumn />`
+  - `<TaskCard />`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🧩 Component Structure
 
-## Learn More
+### **`App.jsx` / `TaskManager.jsx`**
+- Coordinates the entire UI  
+- Manages:
+  - Task list  
+  - New task creation  
+  - Category selection  
+  - Search
+  - LocalStorage sync
+- Renders:
+  - Header  
+  - Sidebar form  
+  - Three status columns  
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### **`Header.jsx`**
+- Displays:
+  - App logo  
+  - Title  
+  - Search bar  
+- Search input includes a focus animation  
+- Controlled by `query` + `setQuery`
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### **`Form.jsx`**
+- Handles new task creation  
+- Contains:
+  - Task name input  
+  - Injected children (category buttons + status dropdown)  
+  - Submit button  
+- Controlled via `newTask` state
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### **`CategoryButton.jsx`**
+- Represents a single category option  
+- Highlights when selected  
+- Toggles category inclusion  
+- Custom checkbox indicator with FontAwesome icon
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### **`StatusButton.jsx`**
+- Used inside the custom dropdown  
+- Sets the task status (Todo / Doing / Done)
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### **`StatusColumn.jsx`**
+- Represents one Kanban column  
+- Displays tasks filtered by status  
+- Supports:
+  - Task deletion  
+  - Inline name editing  
+  - Category removal  
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### **`TaskCard.jsx`**
+- Represents a single task  
+- Features:
+  - Inline editing via hidden textarea  
+  - Category removal  
+  - Delete button  
+- Smooth UX:
+  - Click title → focus textarea  
+  - Caret moves to end  
+  - Enter key exits editing mode  
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🛠️ Technologies Used
+
+- **JavaScript**
+- **React**
+- **Vite**
+- **Custom CSS**
+- **FontAwesome Icons**
+- **Vercel**
+
+
+---
+
+## 📸 Screenshots
+
+### 🖼️ Task Board Layout  
+<img width="100%" alt="task manager" src="https://github.com/user-attachments/assets/5a818060-3010-4917-9bc9-c3b48c37c83f" />
+
+### 🖼️ Task Creation Sidebar  
+<img width="400" height="907" alt="task manager" src="https://github.com/user-attachments/assets/395a0b06-544f-461b-b5fc-0b74e8b6b906" />
+
+
+### 🖼️ Inline Editing  
+<img width="100%" alt="task manager" src="https://github.com/user-attachments/assets/39881c24-3186-4602-82ad-90f69fa4e2b3" />
+
+---
+
+
+## 📜 License
+
+This project was created as part of ongoing frontend development practice.  
+It is open‑source and available for anyone to explore, learn from, or extend.
